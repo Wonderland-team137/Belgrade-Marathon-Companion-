@@ -1,0 +1,95 @@
+# Marathon Assistant Backend
+
+A FastAPI backend that finds nearby cafés, restaurants, toilets, and trash bins using OpenStreetMap data from the Overpass API. It is designed to feed a Leaflet.js map frontend.
+
+## Features
+
+- Four categories: `cafe`, `restaurant`, `toilet`, `trash`
+- Searches within 1 km first, then extends to 20 km if nothing is found
+- Returns up to 10 results per request, sorted by distance
+- In-memory caching of Overpass results
+- Per-IP rate limiting
+- Sample data mode for development without internet access to Overpass
+
+## Project structure
+
+```
+marathon-backend/
+├── app.py                  # FastAPI routes, CORS, rate limiting, error handling
+├── config.py               # Settings loaded from .env
+├── schemas.py              # Pydantic response models
+├── overpass_service.py     # Overpass queries, parsing, caching, sample mode
+├── data/
+│   └── sample_places.json  # Fictional test data
+├── requirements.txt
+└── .env                    # Local settings, never commit or share this file
+```
+
+## Requirements
+
+- Python 3.10 or newer
+
+## Setup
+
+```bash
+cd marathon-backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Create a `.env` file in the project folder. Use the settings listed under Configuration.
+
+## Running
+
+```bash
+python3 -m uvicorn app:app --reload --port 8000
+```
+
+Interactive API documentation is available at `http://localhost:8000/docs` while the server is running.
+
+## Configuration
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `OVERPASS_URLS` | Two public mirrors | Comma-separated list of Overpass endpoints, tried in order |
+| `OVERPASS_TIMEOUT_S` | `30` | Timeout for each Overpass request, in seconds |
+| `CACHE_TTL_S` | `600` | How long Overpass results are cached, in seconds |
+| `DATA_SOURCE` | `overpass` | `overpass` for live data, `sample` for local test data |
+| `SAMPLE_DATA_PATH` | `data/sample_places.json` | Sample data file used when `DATA_SOURCE=sample` |
+| `RATE_LIMIT_PER_MINUTE` | `30` | Maximum requests per client IP per minute |
+| `CORS_ORIGINS` | Local dev origins | Comma-separated list of frontend origins allowed to call the API |
+
+## API endpoints
+
+| Method | Path | Description |
+|---|---|---|
+| GET | `/api/health` | Service status and active data source |
+| GET | `/api/places` | Nearby places for one category |
+
+`GET /api/places` takes three query parameters:
+
+- `latitude`: between -90 and 90
+- `longitude`: between -180 and 180
+- `category`: one of `cafe`, `restaurant`, `toilet`, `trash`
+
+Example:
+
+```bash
+curl "http://localhost:8000/api/places?latitude=52.5200&longitude=13.4050&category=cafe"
+```
+
+Responses include `name`, `latitude`, `longitude`, `distance_m`, and `address` for each place. `name` can be `null`, so the frontend should fall back to the category label. `opening_hours` and `cuisine` are included only when OpenStreetMap provides them.
+
+Errors return JSON with an `error` field. An unavailable Overpass service returns HTTP 503.
+
+## Sample mode
+
+Set `DATA_SOURCE=sample` to serve the fictional places in `data/sample_places.json` instead of querying Overpass. The filtering, distance sorting, and radius behavior are the same as in live mode. Responses report `"data_source": "sample"` so the frontend can show a notice.
+
+## Deployment
+
+- Run with a single worker, because the rate limiter and cache are held in memory.
+- Set `CORS_ORIGINS` to the exact URL of the deployed frontend.
+- Serve the API over HTTPS through a reverse proxy such as Caddy or nginx.
+- Do not deploy `.env` with the code. Create it on the server.

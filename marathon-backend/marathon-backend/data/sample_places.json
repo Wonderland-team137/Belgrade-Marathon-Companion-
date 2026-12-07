@@ -1,0 +1,17 @@
+[
+  {"id": "sample/cafe-1", "name": "Kaffeerösterei Mitte", "category": "cafe", "latitude": 52.5212, "longitude": 13.4071, "address": "Sample Street 1, 10117 Berlin", "opening_hours": "Mo-Fr 08:00-18:00; Sa-Su 09:00-17:00", "cuisine": null},
+  {"id": "sample/cafe-2", "name": "Café am Spreebogen", "category": "cafe", "latitude": 52.5189, "longitude": 13.4098, "address": "Sample Street 7, 10117 Berlin", "opening_hours": null, "cuisine": "coffee_shop"},
+  {"id": "sample/cafe-3", "name": "Bäckerei Lindenhof", "category": "cafe", "latitude": 52.5245, "longitude": 13.3987, "address": "Sample Alley 3, 10117 Berlin", "opening_hours": "Mo-Su 06:30-19:00", "cuisine": "bakery"},
+  {"id": "sample/cafe-4", "name": "Café Friedrich Nord", "category": "cafe", "latitude": 52.5136, "longitude": 13.4032, "address": null, "opening_hours": null, "cuisine": null},
+  {"id": "sample/cafe-5", "name": "Café Wedding Ost", "category": "cafe", "latitude": 52.5520, "longitude": 13.3920, "address": "Sample Road 14, 13353 Berlin", "opening_hours": null, "cuisine": null},
+  {"id": "sample/restaurant-1", "name": "Trattoria Unter den Linden", "category": "restaurant", "latitude": 52.5226, "longitude": 13.4095, "address": "Sample Street 22, 10117 Berlin", "opening_hours": "Mo-Su 11:00-23:00", "cuisine": "italian"},
+  {"id": "sample/restaurant-2", "name": "Zum Goldenen Adler", "category": "restaurant", "latitude": 52.5173, "longitude": 13.4124, "address": "Sample Street 5, 10117 Berlin", "opening_hours": null, "cuisine": "german"},
+  {"id": "sample/restaurant-3", "name": "Sushi Spree", "category": "restaurant", "latitude": 52.5271, "longitude": 13.3945, "address": null, "opening_hours": null, "cuisine": "japanese"},
+  {"id": "sample/restaurant-4", "name": "Curry Corner", "category": "restaurant", "latitude": 52.5104, "longitude": 13.4087, "address": "Sample Street 40, 10117 Berlin", "opening_hours": "Mo-Su 12:00-22:00", "cuisine": "indian"},
+  {"id": "sample/toilet-1", "name": null, "category": "toilet", "latitude": 52.5208, "longitude": 13.4061, "address": null, "opening_hours": null, "cuisine": null},
+  {"id": "sample/toilet-2", "name": "Öffentliche Toilette Mitte", "category": "toilet", "latitude": 52.5164, "longitude": 13.4002, "address": "Sample Square 2, 10117 Berlin", "opening_hours": "24/7", "cuisine": null},
+  {"id": "sample/toilet-3", "name": null, "category": "toilet", "latitude": 52.5600, "longitude": 13.4500, "address": null, "opening_hours": null, "cuisine": null},
+  {"id": "sample/trash-1", "name": null, "category": "trash", "latitude": 52.5216, "longitude": 13.4054, "address": null, "opening_hours": null, "cuisine": null},
+  {"id": "sample/trash-2", "name": null, "category": "trash", "latitude": 52.5232, "longitude": 13.4030, "address": null, "opening_hours": null, "cuisine": null},
+  {"id": "sample/trash-3", "name": null, "category": "trash", "latitude": 52.5186, "longitude": 13.4080, "address": null, "opening_hours": null, "cuisine": null}
+]

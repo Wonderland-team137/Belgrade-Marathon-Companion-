@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marathon Assistant</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+    <!-- Leaflet JavaScript -->
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        defer>
+    </script>
+    <!-- Our JavaScript -->
+    <script src="script.js" defer></script>
+
+</head>
+
+<body>
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <nav>
+            <a href="index.html">Početna</a>
+            <a href="podrska.html">Podrska</a>
+            <a href="kontakt.html">Kontakt</a>
+        </nav>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- WELCOME -->
+        <section class="welcome">
+            <h1>Dobrodošli u Marathon Assistant!</h1>
+            <p>
+                Pronađite objekte u blizini i krećite se po području maratona.
+            </p>
+        </section>
+
+        <!-- SEARCH -->
+        <section class="search-section">
+            <h2>Šta tražite?</h2>
+            <div class="search-options">
+                <button class="search-btn" data-type="cafe">
+                    ☕ Pronađite kafić
+                </button>
+
+                <button class="search-btn" data-type="restaurant">
+                    🍽 Pronađite restoran
+                </button>
+
+                <button class="search-btn" data-type="toilet">
+                    🚻 Pronađite WC
+                </button>
+
+                <button class="search-btn" data-type="trash">
+                    🗑 Pronađite otpadnu korpu
+                </button>
+            </div>
+        </section>
+
+
+        <!-- MAP -->
+        <section class="map-section">
+            <div id="map"></div>
+            <p class="map-credit">
+                Map data ©
+                <a href="https://www.openstreetmap.org/copyright"
+                   target="_blank">
+                    OpenStreetMap contributors
+                </a>
+            </p>
+        </section>
+
+        <!-- INFORMATION -->
+        <section class="information-section">
+            <h2>Informacije o bliskim objektima</h2>
+
+            <div id="results">
+                Izaberite kategoriju iznad da biste pronašli objekte u blizini.
+            </div>
+
+            <div id="ai-results" class="ai-results">
+                <h3>AI preporuke</h3>
+                <p>AI preporuke će se pojaviti ovde nakon pretrage kafića ili restorana.</p>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

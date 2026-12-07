@@ -1,0 +1,334 @@
+/* ==========================================================
+   MARATHON ASSISTANT — Expo 2027, Beograd
+   Palette: dark green / moss green / beige / rosy brown / midnight green
+   ========================================================== */
+
+:root {
+    --dark-green:     #0A3323;
+    --moss-green:     #839958;
+    --beige:          #F7F4D5;
+    --rosy-brown:     #D3968C;
+    --midnight-green: #105666;
+
+    /* derived shades */
+    --beige-soft:     #FBF9E6;   /* place cards inside beige blocks */
+    --beige-border:   #DAD6AE;
+    --rosy-dark:      #C0807A;   /* button hover */
+    --moss-dark:      #6E8248;
+    --text-muted:     #5E6B4A;
+
+    --radius:    12px;
+    --radius-sm: 8px;
+    --shadow:    0 3px 10px rgba(10, 51, 35, 0.18);
+}
+
+/* ---------- RESET / BASE ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--dark-green);
+    background-color: var(--moss-green);   /* app background */
+}
+
+h1, h2, h3 {
+    color: var(--dark-green);
+    line-height: 1.25;
+}
+
+a {
+    color: var(--midnight-green);
+}
+
+/* ---------- LAYOUT ----------
+   One vertical column. .main-content is "dissolved" (display: contents)
+   so that .sidebar can sit between .welcome and the other sections
+   without changing the HTML.
+   Order: welcome -> sidebar (nav) -> search -> map -> information
+   ---------------------------------------------------------- */
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 28px 20px 40px;
+    min-height: 100vh;
+}
+
+.main-content {
+    display: contents;
+}
+
+.welcome             { order: 1; }
+.sidebar             { order: 2; }
+.search-section,
+.map-section,
+.information-section { order: 3; }
+
+/* ---------- WELCOME ---------- */
+.welcome {
+    background-color: var(--beige);
+    border-radius: var(--radius);
+    border-left: 6px solid var(--rosy-brown);
+    padding: 24px 28px;
+    box-shadow: var(--shadow);
+}
+
+.welcome h1 {
+    font-size: 1.9rem;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: var(--midnight-green);
+    font-size: 1.05rem;
+}
+
+/* ---------- SIDEBAR (horizontal nav under welcome) ---------- */
+.sidebar {
+    background-color: var(--dark-green);
+    border-radius: var(--radius);
+    padding: 8px;
+    box-shadow: var(--shadow);
+}
+
+.sidebar nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.sidebar nav a {
+    flex: 1;
+    text-align: center;
+    padding: 10px 16px;
+    color: var(--beige);
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.sidebar nav a:hover {
+    background-color: var(--midnight-green);
+}
+
+.sidebar nav a.active,
+.sidebar nav a[aria-current="page"] {
+    background-color: var(--rosy-brown);
+    color: var(--dark-green);
+}
+
+/* ---------- SEARCH ---------- */
+.search-section {
+    background-color: var(--beige);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+}
+
+.search-section h2,
+.information-section h2 {
+    font-size: 1.3rem;
+    margin-bottom: 14px;
+}
+
+.search-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+}
+
+.search-btn {
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--dark-green);
+    background-color: var(--rosy-brown);
+    border: 2px solid var(--rosy-brown);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.2s, color 0.2s,
+                border-color 0.2s, transform 0.1s;
+}
+
+.search-btn:hover {
+    background-color: var(--rosy-dark);
+    border-color: var(--rosy-dark);
+}
+
+.search-btn:active {
+    transform: scale(0.98);
+}
+
+.search-btn:focus-visible {
+    outline: 3px solid var(--midnight-green);
+    outline-offset: 2px;
+}
+
+/* ---------- SEARCH BUTTON ACTIVE STATE ---------- */
+.search-btn.active {
+    background-color: var(--midnight-green);
+    color: var(--beige);
+    border-color: var(--midnight-green);
+}
+
+/* ---------- MAP ---------- */
+.map-section {
+    background-color: var(--beige);
+    border-radius: var(--radius);
+    padding: 12px;
+    box-shadow: var(--shadow);
+}
+
+/* LEAFLET MAP */
+#map {
+    width: 100%;
+    height: 430px;
+    border-radius: var(--radius-sm);
+    z-index: 1;
+}
+
+/* MAP ATTRIBUTION */
+.map-credit {
+    margin-top: 7px;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.map-credit a {
+    color: var(--midnight-green);
+}
+
+/* ---------- INFORMATION / RESULTS ---------- */
+.information-section {
+    background-color: var(--beige);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+}
+
+#results {
+    color: var(--text-muted);
+}
+
+/* ---------- PLACE CARDS ---------- */
+.place-card {
+    background-color: var(--beige-soft);
+    border: 1px solid var(--beige-border);
+    border-left: 4px solid var(--moss-green);
+    border-radius: var(--radius-sm);
+    padding: 15px;
+    margin-top: 12px;
+    transition: border-left-color 0.2s, box-shadow 0.2s;
+}
+
+.place-card:hover {
+    border-left-color: var(--rosy-brown);
+    box-shadow: 0 2px 8px rgba(10, 51, 35, 0.12);
+}
+
+.place-card strong {
+    display: block;
+    color: var(--dark-green);
+    margin-bottom: 7px;
+}
+
+.place-card p {
+    color: var(--text-muted);
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.place-card a {
+    display: inline-block;
+    margin-top: 7px;
+    color: var(--midnight-green);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.place-card a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- OPTIONAL BADGES ---------- */
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--beige);
+    background-color: var(--midnight-green);
+}
+.badge-rosy     { background-color: var(--rosy-brown);     color: var(--dark-green); }
+.badge-moss     { background-color: var(--moss-green);     color: var(--dark-green); }
+.badge-dark     { background-color: var(--dark-green); }
+.badge-midnight { background-color: var(--midnight-green); }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 700px) {
+    .container {
+        padding: 14px 12px 28px;
+        gap: 14px;
+    }
+
+    .welcome,
+    .search-section,
+    .information-section {
+        padding: 18px;
+    }
+
+    .welcome h1 {
+        font-size: 1.5rem;
+    }
+
+    .sidebar nav a {
+        padding: 9px 8px;
+        font-size: 0.95rem;
+    }
+
+    #map {
+        height: 340px;
+    }
+}
+
+
+/* AI RECOMMENDATIONS */
+
+.ai-results {
+    margin-top: 22px;
+    padding: 18px;
+    background-color: var(--beige-soft);
+    border: 1px solid var(--beige-border);
+    border-left: 4px solid var(--midnight-green);
+    border-radius: var(--radius-sm);
+}
+
+.ai-results h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.ai-results p {
+    color: var(--text-muted);
+    white-space: pre-line;
+    line-height: 1.65;
+}
