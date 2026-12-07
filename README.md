@@ -115,11 +115,11 @@ The application relies on publicly available geographic data and external servic
 
 Main frontend developer and on of the authors of the original project concept. Responsible for the development of the main user interface, interactive map, location-based search functionality, and integration of the frontend components.
 
-### Alexandra Urjupina — Team Leader & Documentation
+### Alexandra Uriupina — Team Leader & Documentation
 
 Team leader, responsible for coordinating the team's work, preparing project documentation, and recording the project presentation video.
 
-### Valeii Madjarov — Backend Developer
+### Valerii Madjarov — Backend Developer
 
 Responsible for backend development, logic, API work, and contributed to the initial project discussions and idea development.
 
